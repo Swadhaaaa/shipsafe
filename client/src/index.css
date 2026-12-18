@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-fog: #e3ebee;
+  --color-paint: #fbfdfd;
+  --color-ink: #0e3147;
+  --color-muted: #48626f;
+  --color-line: #bccdd4;
+  --color-sea: #25728a;
+  --color-deep: #0b4055;
+  --color-port: #b92d23;
+  --color-buoy: #f2b632;
+  --color-starboard: #1a7553;
+  --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --font-hull: 'Saira Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-fog font-sans text-ink;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  button, label, select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.6; }
+  :focus-visible { outline: 3px solid var(--color-buoy); outline-offset: 2px; box-shadow: 0 0 0 2px var(--color-ink); }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .display { font-family: var(--font-hull); font-stretch: 112%; font-weight: 650; line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; }
+  .link { @apply font-semibold underline decoration-sea decoration-2 underline-offset-4 hover:decoration-ink; }
+  .btn { @apply inline-flex items-center justify-center rounded-md px-5 py-2.5 font-semibold transition-colors; }
+  .btn-primary { @apply bg-ink text-paint hover:bg-deep; }
+  .btn-quiet { @apply border border-ink/30 hover:border-ink; }
+  .btn-danger { @apply bg-port text-paint hover:bg-port/90; }
+  .field { @apply w-full rounded-md border border-ink/40 bg-paint px-3 py-2; }
+  .field[aria-invalid='true'] { @apply border-2 border-port; }
+  .error { @apply text-sm font-semibold text-port; }
+}
+
+/* The sea. --ship-w sets the ship size, and the waterline follows from it.
+   230 of 900 is where the water meets a fully sound ship in Ship.jsx. */
+.sea { --line: calc(var(--ship-w) * 230 / 900); position: relative; overflow: hidden; }
+.sea-back, .sea-front { position: absolute; inset: var(--line) 0 0; }
+.sea-back { background: linear-gradient(var(--color-sea), var(--color-deep) 75%); }
+.sea-front { pointer-events: none; background: linear-gradient(rgb(37 114 138 / 0.24), rgb(11 64 85 / 0.34)); }
+.sea-back::before, .sea-front::before {
+  content: ''; position: absolute; inset: -7px 0 auto; height: 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='8'%3E%3Cpath d='M0 8C18 8 18 1 36 1S54 8 72 8Z' fill='%2325728a'/%3E%3C/svg%3E") repeat-x;
+}
+.sea-front::before { opacity: 0.35; }
+.sea-content { position: relative; }
+.ship { display: block; width: var(--ship-w); height: auto; }
+.ship-caption { position: relative; z-index: 2; color: var(--color-paint); }
+
+.ship-body, .ship-flood { transition: transform 1.5s cubic-bezier(0.3, 0.9, 0.3, 1); }
+.ship-body { transform-origin: 450px 200px; }
+.ship-flood { transform-box: fill-box; transform-origin: bottom; }
+.ship text { font-family: var(--font-hull); font-stretch: 80%; font-weight: 600; }
+@media (max-width: 700px) { .ship-labels { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; } }
+
+dialog { margin: auto; border: 0; }
+dialog::backdrop { background: rgb(14 49 71 / 0.6); }
+
+.harbour { scrollbar-width: thin; scrollbar-color: rgb(251 253 253 / 0.45) transparent; }
